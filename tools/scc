@@ -1,0 +1,35 @@
+#!/usr/bin/env -S chibi-scheme -I./tools/lib/
+
+(import (scheme small) (scc))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(define args (command-line))
+
+(define (help name)
+  (display name) (display " - Sunder Scheme definition to C++ Compiler\n")
+  (newline)
+  (display "Usage: ")
+  (display name) (display " [file].scm [scene-name]") (newline))
+
+
+(when (not (and (list? args) (= (length args) 3)))
+  (help (car args))
+  (error "Insufficient number of arguments provided"))
+
+(define file (cadr args))
+(define scene (caddr args))
+
+(let ((file (cadr args))
+      (scene (caddr args)))
+
+  (load file)
+
+  (let* ((scene-name (string->symbol scene))
+         (scene (with-exception-handler
+                    (lambda (err)
+                      (error
+                       (string-append "No scene with name \"" scene "\" in " file)))
+                  (lambda ()
+                    (eval `(,scene-name))))))
+  (display (generate-c++ scene))))
