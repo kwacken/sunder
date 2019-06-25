@@ -1,6 +1,6 @@
 # Sunder
 
-A simple, concurrent ECS system with dynamic Scheme definitions.
+A simple, concurrent ECS system with dynamic Scheme definitions. Class final project.
 
 ## Requirements
 
