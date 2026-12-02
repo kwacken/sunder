@@ -1117,12 +1117,13 @@ create() {
 template<typename components_set_t, typename tags_set_t>
 inline void EntityData<components_set_t, tags_set_t>::
 refresh() {
-    size_t top = live_tail;
-    size_t end = curr_tail;
     size_t begin = 0;
+    size_t end = curr_tail;
 
-    for (; begin < top && begin < end; ++begin) {
-        if (!entities[begin].is_alive) {
+    while (begin < end) {
+        if (entities[begin].is_alive) {
+            ++begin;
+        } else {
             std::swap(entities[begin], entities[--end]);
         }
     }
@@ -1252,7 +1253,7 @@ inline int Scene<elements_t>::run() {
         while (already_run != finished) {
             systems.for_each(
                 [&](auto ty, size_t index) {
-                    if (!already_run.get(index)) {
+                    if (!already_run.get(index) && !outstanding.get(index)) {
                         if (requirements[index].depends <= already_run) {
                             returns[index] =
                                 std::async(
@@ -1268,7 +1269,7 @@ inline int Scene<elements_t>::run() {
                         }
                     }
                 });
-            if (cycle) {
+            if (cycle && outstanding == decltype(outstanding){}) {
                 fprintf(stderr, "Error: %d\n", already_run.bits[0]);
                 exit(1);
             }

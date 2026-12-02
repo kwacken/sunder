@@ -1,6 +1,6 @@
-# Sunder
+# Sunder: CS5791 Final Project
 
-A simple, concurrent ECS system with dynamic Scheme definitions. Class final project.
+A simple, concurrent ECS system with dynamic Scheme definitions.
 
 ## Requirements
 
@@ -68,7 +68,7 @@ you can freely use within your source.
 #### Future
 
 Currently, on the non-master branch, there is an implementation for a full or
-semi Scheme useage of Sunder. By using Scheme functions instead of C callbacks,
+semi Scheme usage of Sunder. By using Scheme functions instead of C callbacks,
 you can invoke Scheme as a System. Of course, you can then mix the code, having
 some systems use C++ (things that need to be fast!) and some use Scheme (things
 that change often!). A simple system looks like:
@@ -93,27 +93,3 @@ that change often!). A simple system looks like:
 
 Unfortunately, due to a bug in Chibi schemes GC, the current implementation does
 not run in a defined manner.
-
-
-### Diagram
-
-<img width="756px" src="../media/overview.png">
-
-### Post Mortem
-
-Really the only thing I want is to be able to finish the Scheme compiler... It's
-very disappointing to spend over a week sleepless just to have the scheme
-implementation contain some GC bug that I can't manage to work out.
-
-A rather depressing post-mortem, but there is not really anything to allocate
-time to, tools left to build, etc. The product is essentially finished, it just
-needs to be able to run!
-
-As far as discussing what is finished and improving that: there are a lot of
-little features (you cannot disable concurrency with Scheme, for example), that
-would be simple to implement but I just didn't get there. Extra safety features
-and checks for system requirements would be great. More optimization around
-concurrency and the base system. Etc. Not too many general things, just stuff to
-hack at on a wishlist. There is also the half-implemented games to test the
-system... None of them ended up being finished because I would find flaws, get
-ideas, and proceed to work on fixing/adding those instead of finishing the game.

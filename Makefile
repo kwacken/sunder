@@ -16,10 +16,14 @@ CPPFLAGS = $(INCL) $(CPPVERSION) $(WARNINGS) $(LIBS) $(COMPILEFLAGS)
 DEMOS = particles particles_scheme snake
 SCHEMEHPP = demos/particles_def.hpp demos/snake_def.hpp
 
+HEADERS = include/sunder.hpp demos/util/sdl.hpp
+
 # Rules
 
-demos/%.o: demos/%.cpp
-	$(CPP) -c -o $@ $^ $(CPPFLAGS)
+demos/%.o: demos/%.cpp $(HEADERS)
+	$(CPP) -c -o $@ $< $(CPPFLAGS)
+
+demos/particles_main.o: demos/particles_def.hpp demos/particles_impl.hpp
 
 particles: demos/particles.o
 	$(CPP) -o $@ $^ $(CPPFLAGS)
